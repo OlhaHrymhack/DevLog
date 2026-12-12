@@ -80,6 +80,10 @@ TEMPORAL_ADDRESS=localhost:7233 AI_MODE=demo npm run dev      # термінал
 
 ![Панель «Статус-апдейт» із запланованим апдейтом](lab5/devlog-scheduled.png)
 
+Після спрацювання з'являється чернетка зі «Скопіювати»:
+
+![Готова відкладена чернетка в панелі «Статус-апдейт»](lab5/devlog-completed-draft.png)
+
 ### Temporal UI
 
 Workflow чекає на durable-таймері:
@@ -88,7 +92,7 @@ Workflow чекає на durable-таймері:
 
 Завершений workflow: таймер, потім activity `generateStatusUpdate`:
 
-![Completed workflow status-update:t3: таймер і activity в історії](lab5/temporal-ui-completed-history.png)
+![Completed workflow status-update:t9: таймер на 5 хвилин, потім activity](lab5/temporal-ui-my-run.png)
 
 ## c) Який workflow і чому
 
