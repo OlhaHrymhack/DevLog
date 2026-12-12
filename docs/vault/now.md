@@ -6,7 +6,7 @@ tags: [now]
 Оновлено: 2026-12-12.
 
 ## У роботі
-- **DEV-020 — Lab 5: відкладений статус-апдейт на Temporal** (гілка `feat/temporal-lab5`). Статус: COMPLETED, PR #42 у `stage` відкритий, merge ще не було.
+- **DEV-020 — Lab 5: відкладений статус-апдейт на Temporal** (гілка `feat/temporal-lab5`). Статус: COMPLETED, PR #42 злитий у `stage`; документація — окремим PR. Для домашньої бракує скриншотів демо abox (`feat/temporal-demo`).
   - Updatable Timer, агент C, чернетка в `agent_runs`, Update для переносу і скасування — [[features/statusUpdateSchedule]], [[specs/DEV-020]].
   - `factory verify --full` зелений; reviewer (sonnet) і security (opus) без Critical/High; QA без Critical/High/Medium.
   - Tier balanced за рішенням користувача при балах strong (немає codex-рев'ю).
@@ -25,7 +25,7 @@ tags: [now]
 - [[errors/2026-12-12-approve-with-extra-text]] — `APPROVE <ID>` з додатковим текстом не зараховано.
 
 ## Далі
-1. Користувач: переглянути й змерджити PR #42 у `stage`.
+1. Відтворити демо abox і додати скриншоти в розділ a) `docs/LAB5.md`.
 2. Користувач: ручний сценарій з `docs/vault/specs/DEV-020.md` (`temporal server start-dev` → `npm run worker` → `npm run dev` → запланувати, перенести, чернетка).
 3. Користувач: скриншоти для `docs/LAB5.md`.
 
