@@ -1,0 +1,39 @@
+{
+  "taskId": "DEV-020",
+  "kind": "security",
+  "tree": "282e2ad9959d0c05762d32fbd3bbd44a89312d8b",
+  "at": "2026-12-12T16:37:18.106Z",
+  "agent": "security",
+  "model": "opus",
+  "summary": "Critical/High немає. npm audit --omit=dev: 0; dev-знахідки були до задачі. Статичний аналіз, gstack /cso не запускався.",
+  "findings": [
+    {
+      "severity": "medium",
+      "title": "Анонімне масове відкладене планування платних запусків AI, до 3 спроб на кожне",
+      "file": "src/server/temporal/service.ts",
+      "line": 48,
+      "detail": "Обмежує лише спільна квота (коли ввімкнена). Задокументувати множник спроб; розглянути ліміт активних планів."
+    },
+    {
+      "severity": "low",
+      "title": "Анонімне скасування й перенесення чужих планів",
+      "file": "src/app/api/tasks/[id]/status-update/schedule/route.ts",
+      "line": 15,
+      "detail": "Наслідок відсутньої авторизації; задокументувати."
+    },
+    {
+      "severity": "low",
+      "title": "GET може віддати сирі повідомлення внутрішніх помилок activity",
+      "file": "src/server/temporal/client.ts",
+      "line": 33,
+      "detail": "Узагальнювати неочікувані помилки в activity."
+    },
+    {
+      "severity": "low",
+      "title": "Підключення до Temporal без TLS і автентифікації",
+      "file": "src/server/temporal/client.ts",
+      "line": 129,
+      "detail": "Задокументувати, що підтримується лише локальний dev-сервер."
+    }
+  ]
+}

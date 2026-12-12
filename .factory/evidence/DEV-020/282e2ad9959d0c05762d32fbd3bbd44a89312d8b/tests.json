@@ -1,0 +1,42 @@
+{
+  "taskId": "DEV-020",
+  "kind": "tests",
+  "tree": "282e2ad9959d0c05762d32fbd3bbd44a89312d8b",
+  "at": "2026-12-12T16:35:20.391Z",
+  "ok": true,
+  "failed": [],
+  "results": [
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 3273,
+      "output": "\n> devlog@0.1.0 typecheck\n> tsc --noEmit\n\n"
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 6092,
+      "output": "\n> devlog@0.1.0 lint\n> eslint .\n\n"
+    },
+    {
+      "name": "test",
+      "command": "npm test",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 15117,
+      "output": "    type: 'PROVIDER_UNAVAILABLE',\n    nonRetryable: false,\n    details: undefined,\n    nextRetryDelay: undefined,\n    category: undefined\n  },\n  durationMs: 2\n}\n2026-12-12T16:32:55.941Z [WARN] Activity failed {\n  sdkComponent: 'worker',\n  isLocal: false,\n  attempt: 1,\n  namespace: 'test',\n  taskToken: 'dGVzdA==',\n  activityId: 'test',\n  activityType: 'unknown',\n  taskQueue: 'test',\n  workflowId: 'test',\n  workflowRunId: '00000000-0000-0000-0000-000000000000',\n  workflowType: 'test',\n  error: ApplicationFailure: Не вдалося отримати відповідь моделі\n      at ApplicationFailure.create (/Users/olhahrymchak/Desktop/DevLog-temporal/node_modules/@temporalio/common/lib/failure.js:184:16)\n      at transient (/Users/olhahrymchak/Desktop/DevLog-temporal/src/server/temporal/activities.ts:67:22)\n      at toProviderFailure (/Users/olhahrymchak/Desktop/DevLog-temporal/src/server/temporal/activities.ts:72:10)\n      at generateStatusUpdate (/Users/olhahrymchak/Desktop/DevLog-temporal/src/server/temporal/activities.ts:115:11)\n      at async Activity.execute (/Users/olhahrymchak/Desktop/DevLog-temporal/node_modules/@temporalio/worker/lib/activity.js:108:20)\n      at /Users/olhahrymchak/Desktop/DevLog-temporal/src/server/temporal/activities.test.ts:81:7\n      at async file:///Users/olhahrymchak/Desktop/DevLog-temporal/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20 {\n    cause: undefined,\n    failure: undefined,\n    type: 'PROVIDER_UNAVAILABLE',\n    nonRetryable: false,\n    details: undefined,\n    nextRetryDelay: undefined,\n    category: undefined\n  },\n  durationMs: 8\n}\ntime=2026-12-12T18:33:00.993 level=WARN msg=\"Cluster Id in Cluster Metadata config is not a valid uuid. Generating a new Cluster Id\" component=metadata-initializer\n"
+    },
+    {
+      "name": "e2e",
+      "command": "npm run test:e2e",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 138482,
+      "output": "\n> devlog@0.1.0 test:e2e\n> playwright test\n\n\nRunning 120 tests using 5 workers\n·······················°······°··············°········°·········°°···········°··\n········································\n  7 skipped\n  113 passed (2.3m)\n::notice title=🎭 Playwright Run Summary::  7 skipped%0A  113 passed (2.3m)\n[WebServer] .env not found. Continuing without it.\n[WebServer] .env.local not found. Continuing without it.\n"
+    }
+  ]
+}

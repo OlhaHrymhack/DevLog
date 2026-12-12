@@ -145,7 +145,7 @@ export const TaskDetailsView = ({ id }: TaskDetailsViewProps) => {
             <div className={columnStyles}>{overview}{details}</div>
             <aside aria-label="AI-агенти" className={columnStyles}>
               <DecomposePanel task={current} serious={serious} demo={health.data?.aiMode === "demo"} autorun={autorun} onAutorunHandled={consumeAutorun} />
-              <StatusUpdatePanel task={current} serious={serious} demo={health.data?.aiMode === "demo"} />
+              <StatusUpdatePanel task={current} serious={serious} demo={health.data?.aiMode === "demo"} temporal={health.data?.temporal === true} />
             </aside>
           </div>
         )}
@@ -158,7 +158,7 @@ export const TaskDetailsView = ({ id }: TaskDetailsViewProps) => {
             </TabsList>
             <TabsContent value="task" className={columnStyles}>{overview}{details}</TabsContent>
             <TabsContent value="decompose" forceMount className="data-[state=inactive]:hidden"><DecomposePanel task={current} serious={serious} demo={health.data?.aiMode === "demo"} autorun={autorun} onAutorunHandled={consumeAutorun} /></TabsContent>
-            <TabsContent value="update" forceMount className="data-[state=inactive]:hidden"><StatusUpdatePanel task={current} serious={serious} demo={health.data?.aiMode === "demo"} /></TabsContent>
+            <TabsContent value="update" forceMount className="data-[state=inactive]:hidden"><StatusUpdatePanel task={current} serious={serious} demo={health.data?.aiMode === "demo"} temporal={health.data?.temporal === true} /></TabsContent>
           </Tabs>
         )}
       </main>

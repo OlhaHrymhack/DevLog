@@ -1,0 +1,32 @@
+{
+  "taskId": "DEV-020",
+  "kind": "security",
+  "tree": "e11cbd99d6852661ff7c54a2bb6b4cb241d3b4ff",
+  "at": "2026-12-12T16:41:37.115Z",
+  "agent": "security",
+  "model": "opus",
+  "summary": "Critical/High немає. Витік внутрішніх помилок закрито. Статичний аналіз.",
+  "findings": [
+    {
+      "severity": "medium",
+      "title": "Анонімне масове відкладене планування платних запусків AI (задокументовано, не усунуто)",
+      "file": "src/server/temporal/service.ts",
+      "line": 48,
+      "detail": "Ліміту активних планів немає, до 3 спроб на план; витрату обмежує квота, коли ввімкнена. Прийнятий ризик, docs/LAB5.md."
+    },
+    {
+      "severity": "low",
+      "title": "Анонімне скасування й перенесення чужих планів",
+      "file": "src/app/api/tasks/[id]/status-update/schedule/route.ts",
+      "line": 15,
+      "detail": "Наслідок відсутньої авторизації."
+    },
+    {
+      "severity": "low",
+      "title": "Temporal без TLS і автентифікації (задокументовано)",
+      "file": "src/server/temporal/client.ts",
+      "line": 129,
+      "detail": "Лише локальний dev-сервер."
+    }
+  ]
+}

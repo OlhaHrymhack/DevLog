@@ -198,3 +198,46 @@
 - Причина: (2) перевірка фактів ядра вимагає термінову задачу в `items` і для fallback; без urgent-first fallback-план міг не пройти її — див. [[errors/2026-11-22-dev009-fallback-invalid]]. Виявило рев'ю. (3) правило «агент не змінює дані без підтвердження» з `CLAUDE.md`.
 - Альтернативи: послабити factCheck для fallback — відхилено, бо це перевірка ядра для всіх агентів; лишити порядок зі спеки — давав `FALLBACK_INVALID`.
 - Наслідки: порядок fallback відрізняється від спеки DEV-009 («пріоритет → вік → статус»), а копія fallback у UI цього не відображає — чекає рішення користувачки. Інші follow-up — [[features/dayPlan]]. PR #25.
+
+## D-032 DEV-020: Updatable Timer на Temporal для відкладеного статус-апдейту (агент C)
+- Дата: 2026-12-12
+- Рішення: (1) workflow `status-update:<taskId>` чекає через `condition(..., timeout)` (Updatable Timer), а не `startDelay`: перенос і Query потребують виконання коду workflow до спливання. (2) Перенос і скасування — Update з validator (перенос після запуску агента відхиляється); скасування завершує workflow нормально зі статусом `cancelled`, щоб GET міг прочитати результат. (3) Без нової таблиці: чернетка в `agent_runs.result_json`; activity отримує `runId` з події `run`, текст не кладе в історію Temporal. (4) Контекст агента береться в момент спрацювання; квота резервується в activity, якщо `env.agentQuota` увімкнена. (5) Повтори: 429 з `Retry-After` → `nextRetryDelay`, мережа і 5xx → backoff, 400/401/403, відсутня задача, вичерпана квота → non-retryable, refusal і невалідний результат — fallback як успіх; `startToCloseTimeout` 150 с, до 3 спроб; ядро `runAgent` не змінено. (6) Temporal опційний: без `TEMPORAL_ADDRESS` кнопка прихована, API дає 503; `@temporalio/worker` не імпортується з Next.js. Викликам клієнта задано дедлайн.
+- Причина: специфікація [[specs/DEV-020]]; відкладений апдейт має бути durable і скасовуваним, а `startDelay` цього не дає.
+- Альтернативи: `startDelay` — відхилено (код не виконується до спливання, немає перенесення й Query); Signal замість Update — відхилено (немає синхронної відповіді про відхилення); нова таблиця для чернеток — відхилено (`agent_runs` уже зберігає результат).
+- Наслідки: worker — окремий процес, не входить у Docker-образ і Vercel; запуск `running` лишається після вбитого worker; кожна повторна спроба витрачає квоту. Деталі — [[features/statusUpdateSchedule]].
+- Пов'язано: [[specs/DEV-020]], [[features/statusUpdateSchedule]]
+
+## D-033 DEV-020: worker запускається з preload `serverOnly.cjs`, а не з `--conditions=react-server`
+- Дата: 2026-12-12
+- Доповнює: D-032.
+- Рішення: `npm run worker` запускає `node --import tsx --env-file-if-exists=.env --env-file-if-exists=.env.local` з preload `src/server/temporal/serverOnly.cjs` замість `--conditions=react-server`, як було в специфікації. Файл `.env*` читається так само, як у застосунку, `DATABASE_URL` спільна.
+- Причина: `npm run worker` падав з `react.createContext is not a function`: серверний індекс `entities/agentRun` тягне UI-код, який у Node без react-server умови ламається. Unit-тести цього не бачили; знайдено ручним прогоном. Тепер покрито `worker.test.ts`.
+- Альтернативи: переписати серверний код без імпортів з `entities/agentRun` index — чистіше, але не зроблено в межах задачі.
+- Наслідки: відхилення від специфікації пояснене тут; сервер `entities` без UI-імпортів лишається кандидатом на окрему задачу. Деталі — [[errors/2026-12-12-worker-react-createcontext]].
+- Пов'язано: [[specs/DEV-020]], [[features/statusUpdateSchedule]]
+
+## D-034 DEV-020: tier balanced за рішенням користувача при балах strong
+- Дата: 2026-12-12
+- Доповнює: D-028.
+- Рішення: DEV-020 має бали strong (modules 2, architecture 2, integrations 2, state 2, інші 0–1). Користувач задав tier balanced через `factory override` (D-028); бали не змінено. Реалізація — головна сесія; reviewer — sonnet; security — opus (обов'язковий, pinned); codex не запускався; QA і E2E — потрібні (UI).
+- Причина: рішення користувача; у [[specs/DEV-020]] і плані це зафіксовано як ризик «немає codex-рев'ю».
+- Альтернативи: занизити бали — відхилено (підміна оцінки ризику).
+- Наслідки: немає cross-family рев'ю codex; компенсація — security на opus, повний `verify --full`, QA і E2E. Деталі — [[features/statusUpdateSchedule]].
+- Пов'язано: [[specs/DEV-020]]
+
+## D-035 DEV-020: порт E2E задається `DEVLOG_PLAYWRIGHT_PORT`
+- Дата: 2026-12-12
+- Рішення: порт для Playwright-e2e береться з `DEVLOG_PLAYWRIGHT_PORT`, а не жорстко з 3100. Якщо порт зайнятий, задають інший порт змінною, без зупинки чужих процесів.
+- Причина: E2E упав, бо порт 3100 тримав сторонній `kubectl port-forward` (див. [[errors/2026-12-12-e2e-port-3100-busy]]).
+- Альтернативи: завершувати процес на порту — відхилено (чужий процес).
+- Наслідки: змінна — опційна, дефолт лишається; новий розробник має знати про неї з README/`docs/LAB5.md`.
+- Пов'язано: [[features/statusUpdateSchedule]]
+
+## D-036 DEV-020: уточнення до D-033 і D-035
+- Дата: 2026-12-12
+- Доповнює: D-033, D-035.
+- Рішення: (1) `npm run worker` падав саме з `--conditions=react-server`: під цією умовою React не має `createContext`, а публічний `index.ts` слайсу `entities/agentRun` експортує й UI. Preload гасить лише `server-only`. (2) `DEVLOG_PLAYWRIGHT_PORT` у README і `docs/LAB5.md` не описана: вона пояснена коментарем у `playwright.config.ts`.
+- Причина: у D-033 причина сформульована навпаки, а в D-035 згадано документацію, якої немає.
+- Альтернативи: редагувати старі записи — заборонено (журнал append-only).
+- Наслідки: читати D-033 і D-035 разом із цим записом.
+- Пов'язано: [[errors/2026-12-12-worker-react-createcontext]]

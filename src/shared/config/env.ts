@@ -26,6 +26,10 @@ export const serverEnvSchema = z.object({
   DATABASE_AUTH_TOKEN: z.preprocess(emptyToUndefined, z.string().optional()),
   /** `on` вмикає спільну квоту запусків агентів (ізольований Preview); у Vercel Production вона обов'язкова. */
   AGENT_QUOTA: z.preprocess(emptyToUndefined, z.enum(["on", "off"]).optional()),
+  /** Адреса Temporal (`localhost:7233`). Порожньо → відкладені апдейти вимкнені. */
+  TEMPORAL_ADDRESS: z.preprocess(emptyToUndefined, z.string().optional()),
+  TEMPORAL_NAMESPACE: z.preprocess(emptyToUndefined, z.string().default("default")),
+  TEMPORAL_TASK_QUEUE: z.preprocess(emptyToUndefined, z.string().default("devlog")),
   LOG_LEVEL: z.preprocess(emptyToUndefined, z.enum(LOG_LEVELS).default("info")),
   AI_MODE: z.preprocess(emptyToUndefined, aiModeSchema.optional()),
   AGENT_MAX_STEPS: z.preprocess(emptyToUndefined, z.coerce.number().int()

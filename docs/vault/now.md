@@ -3,25 +3,36 @@ tags: [now]
 ---
 # Зараз (короткий зріз, ≤ 40 рядків, перезаписується)
 
-Оновлено: 2026-11-23.
+Оновлено: 2026-12-12.
 
-## Стан
-- Фабрика готова: PR-only workflow, guard-log — [[architecture/factory]], [[decisions]] D-011, D-012, D-027, D-028.
-- **Продукт — [[product]]:** скоуп MVP, R-01…21, TC-01…75. Специфікації — [[specs/README]].
-- Змерджено задачі застосунку, зокрема DEV-008 (ядро агентів, D-029), DEV-015 (ліміти й dev-smoke, D-030) і DEV-009 (агент A «План на день», D-031).
-- DEV-002 UI Kit і DEV-014 Конвенції коду увійшли в PR #12. Токени, тема й сторінка `/ui-kit` описані в [[features/ui-kit]], рішення про шрифти, тему й tooltip — D-025.
-- Агент A описаний у [[features/dayPlan]].
+## У роботі
+- **DEV-020 — Lab 5: відкладений статус-апдейт на Temporal** (гілка `feat/temporal-lab5`). Статус: COMPLETED, PR #42 у `stage` відкритий, merge ще не було.
+  - Updatable Timer, агент C, чернетка в `agent_runs`, Update для переносу і скасування — [[features/statusUpdateSchedule]], [[specs/DEV-020]].
+  - `factory verify --full` зелений; reviewer (sonnet) і security (opus) без Critical/High; QA без Critical/High/Medium.
+  - Tier balanced за рішенням користувача при балах strong (немає codex-рев'ю).
+- Документація лабораторної: [[docs/LAB5]] (демо abox — місце для скриншотів, MAX, вибір workflow, обмеження).
 
-## PR
-- Змерджено в `stage`: #24 (DEV-015), #25–29 (функції агентів і документація DEV-009), #30 (DEV-013, README і перевірка з чистого клону).
-- Документація DEV-002: PR #14.
+## Останні рішення
+- D-032 — Updatable Timer, а не `startDelay`; Update для переносу і скасування.
+- D-033 — worker з preload `serverOnly.cjs` замість `--conditions=react-server`.
+- D-034 — tier balanced за рішенням користувача при балах strong.
+- D-035 — порт E2E через `DEVLOG_PLAYWRIGHT_PORT`.
+
+## Помилки задачі
+- [[errors/2026-12-12-worker-react-createcontext]] — worker не стартував; знайдено вручну, тепер є `worker.test.ts`.
+- [[errors/2026-12-12-e2e-port-3100-busy]] — порт 3100 тримав сторонній port-forward.
+- [[errors/2026-12-12-hook-blocks-bash-patterns]] — hook блокує окремі Bash-команди; обхідних рішень не робили.
+- [[errors/2026-12-12-approve-with-extra-text]] — `APPROVE <ID>` з додатковим текстом не зараховано.
 
 ## Далі
-1. Для здачі авторка готує `AGENT_LOG.md` і розділ README «Рішення і компроміси».
+1. Користувач: переглянути й змерджити PR #42 у `stage`.
+2. Користувач: ручний сценарій з `docs/vault/specs/DEV-020.md` (`temporal server start-dev` → `npm run worker` → `npm run dev` → запланувати, перенести, чернетка).
+3. Користувач: скриншоти для `docs/LAB5.md`.
 
 ## Відкрите
-- Рішення користувачки: порядок fallback (urgent-first) розходиться зі спекою DEV-009 і копією в UI.
-- Follow-up DEV-009: CSRF/Origin на `/api/agents/*`, `FACTOR_PATTERN` (підрядки), `list_active_tasks` без `truncated`, текст fallback не залежить від причини.
-- Кандидат на маленьку задачу: зрозуміле повідомлення smoke на порожній БД ([[errors/2026-11-22-dev009-fallback-invalid]]).
-- Хибне спрацювання guard на слово «secrets» (`errors/2026-11-21-guard-false-positive-word-secrets.md`).
-- Живий smoke (TC-28) виконує користувачка вручну.
+- Follow-up (не виправлено): немає ліміту активних планів і авторизації; PATCH з відповіддю 503 може застосуватися пізніше; відкладена чернетка без часу створення і «Відхилити».
+- Чистіше рішення: серверний код `entities` без UI-імпортів (зараз обійдено preload).
+- `npm audit` dev-залежностей (cross-spawn critical тощо) існував до задачі.
+- Відкрите питання: чи поширюється «спершу показати команду й дочекатися „так“» на правки коду після `APPROVE`, чи лише на пакети, git і платні виклики.
+- Відомий дефект фабрики: hooks беруть корінь з `CLAUDE_PROJECT_DIR`; сесію для DEV-020 запускати з `DevLog-temporal`.
+- Радар застряглих (агент D) як Entity Workflow — лише після окремого погодження.
