@@ -74,7 +74,15 @@ TEMPORAL_ADDRESS=localhost:7233 AI_MODE=demo npm run dev      # термінал
 | DELETE | скасувати | 404, 409, 503 |
 | GET | `none`, `scheduled`, `running`, `completed`, `cancelled`, `failed` і чернетка | 503 |
 
-Скриншот Temporal UI (історія workflow і таймер): _додати_
+### Temporal UI
+
+Workflow чекає на durable-таймері:
+
+![Running workflow status-update:t9 з таймером на 15 хвилин](lab5/temporal-ui-pending-timer.png)
+
+Завершений workflow: таймер, потім activity `generateStatusUpdate`:
+
+![Completed workflow status-update:t3: таймер і activity в історії](lab5/temporal-ui-completed-history.png)
 
 ## c) Який workflow і чому
 
@@ -97,3 +105,5 @@ TEMPORAL_ADDRESS=localhost:7233 AI_MODE=demo npm run dev      # термінал
 - Підключення до Temporal без TLS і автентифікації: розраховано на локальний dev-сервер.
 - Без запущеного worker-а новий апдейт не приймається (503). Temporal кілька хвилин ще вважає зупинений worker активним.
 - Dev-сервер Temporal без `--db-filename` забуває заплановане після перезапуску.
+- `PATCH`, на який API відповів 503 (worker зупинений), лишається в черзі Temporal і може застосуватися, коли worker повернеться; нова затримка тоді рахується від моменту обробки.
+- Відкладена чернетка не має часу створення й кнопки «Відхилити».
