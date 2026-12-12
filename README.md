@@ -90,12 +90,16 @@ vercel env run -e production -- sh -ec '
 | `OPENAI_MAX_OUTPUT_TOKENS` | ні | `2048` | Максимум вихідних токенів на виклик моделі (64–2048). Замалий ліміт обрізає результат, і агент переходить на детермінований fallback. |
 | `AI_SMOKE` | ні | — | `1` вмикає dev-only платний ендпойнт `POST /api/dev/agent-smoke` (лише localhost, не в production, до 4 викликів × 400 токенів); запуск — `npm run smoke:ai`. Запити потребують локального секрету з `data/` (створюється автоматично), dev-сервер краще запускати на loopback: `npx next dev -H 127.0.0.1`. Кожен запит коштує реальних токенів, тому тримайте порожнім. |
 | `AI_MODE` | ні | автовизначення | Примусовий режим AI: `live` або `demo`. |
+| `TEMPORAL_ADDRESS` | ні | — | Адреса Temporal (`localhost:7233`) для [відкладених статус-апдейтів](docs/LAB5.md). Порожня → функція вимкнена. |
+| `TEMPORAL_NAMESPACE` | ні | `default` | Namespace Temporal. |
+| `TEMPORAL_TASK_QUEUE` | ні | `devlog` | Task queue, спільна для застосунку й worker-а. |
 
 ## Команди
 
 | Команда | Що робить |
 |---|---|
 | `npm run dev` | Dev-сервер на `localhost:3000` |
+| `npm run worker` | Temporal worker для відкладених апдейтів (потрібен `TEMPORAL_ADDRESS`) |
 | `npm run build` | Production-збірка |
 | `npm run lint` | ESLint (включно з межами шарів FSD) |
 | `npm run typecheck` | `tsc --noEmit` |
@@ -182,6 +186,8 @@ UI → POST /api/agents/<kind> → runAgent ↔ модель / tools → вал�
 - **Structured output — `StatusUpdate`.** `tone`, `text` (20–800 символів, Slack-розмітка `*жирний*`), `mentions` (`subtaskIds`, `noteIds`), `thin` (немає ні підзадач, ні нотаток).
 - **Валідація.** Zod + `checkStatusUpdate`: `mentions` лише з цієї задачі; кожне посилання (`PR #n`, `#n`, URL) є в назві, описі, підзадачах чи нотатках; тон збігається із заданим (тон `short` приймається завжди — це тон fallback); для менеджера без емодзі, окрім тих, що вже є в даних задачі; `short` ≤ 200 символів; без масових згадок Slack (`@channel`, `@here`); `thin` відповідає даним. Fallback — короткий шаблонний апдейт.
 - **Підтвердження.** Агент нічого не надсилає: результат лише копіюється кнопкою «Скопіювати». Прев'ю рендериться як React-текст (без `dangerouslySetInnerHTML`), тож HTML у нотатці лишається текстом.
+
+Апдейт можна відкласти: Temporal дочекається й запустить того самого агента. Запуск, схема й обмеження — у [docs/LAB5.md](docs/LAB5.md).
 
 ### D. Радар застряглих
 

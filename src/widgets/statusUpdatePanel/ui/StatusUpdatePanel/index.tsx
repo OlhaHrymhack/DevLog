@@ -4,13 +4,14 @@ import { Copy, Info, MessageSquare, RefreshCw, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { AgentRunPanel, StatusUpdateSchema, useAgentRun, type StatusUpdateRequestedTone } from "@/entities/agentRun";
 import { SlackPreview, ToneSelector, useCopyText, useTypewriter } from "@/features/generateStatusUpdate";
+import { ScheduleStatusUpdate } from "@/features/scheduleStatusUpdate";
 import { Alert, AlertDescription } from "@/shared/ui/Alert";
 import { Button } from "@/shared/ui/Button";
 import { actionsStyles, hintStyles, mutedStyles } from "./styles";
 import type { StatusUpdatePanelProps } from "./types";
 
 /** Панель агента C «Статус-апдейт»: вибір тону, чернетка в стилі Slack, друк, «Скопіювати». Нічого не надсилає. */
-export const StatusUpdatePanel = ({ task, serious, demo = false }: StatusUpdatePanelProps) => {
+export const StatusUpdatePanel = ({ task, serious, demo = false, temporal = false }: StatusUpdatePanelProps) => {
   const { run, start, stop, dismiss } = useAgentRun("status-update");
   const [chosen, setChosen] = useState<StatusUpdateRequestedTone>("auto");
   const copy = useCopyText(serious);
@@ -40,9 +41,25 @@ export const StatusUpdatePanel = ({ task, serious, demo = false }: StatusUpdateP
     </>
   );
 
+  const scheduled = temporal ? (
+    <ScheduleStatusUpdate taskId={task.id} tone={tone} serious={serious}
+      renderDraft={(draft, fallback) => (
+        <>
+          {fallback ? <p className={hintStyles}>Чернетку агента відхилено: нижче шаблонний апдейт без AI.</p> : null}
+          <SlackPreview text={draft.text} typing={false} />
+          <Button onClick={() => void copy(draft.text)}>
+            <Copy aria-hidden="true" className="size-4" />
+            Скопіювати
+          </Button>
+          <p className={hintStyles}>Агент нічого не надсилає сам: скопіюйте й вставте в Slack.</p>
+        </>
+      )}
+    />
+  ) : null;
+
   return (
     <AgentRunPanel title="Статус-апдейт" icon={<MessageSquare aria-hidden="true" className="size-[18px]" />} tagLabel="Агент C"
-      run={run} onStop={stop} demo={demo} idle={idle}
+      run={run} onStop={stop} demo={demo} idle={idle} footer={scheduled}
       fallbackTitle="Чернетку агента відхилено."
       fallbackMessage="Вона не пройшла перевірку фактів. Нижче короткий шаблонний апдейт без AI."
     >

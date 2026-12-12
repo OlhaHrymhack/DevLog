@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "currentTask": "DEV-019",
+  "currentTask": "DEV-020",
   "tasks": {
     "DEV-001": {
       "id": "DEV-001",
@@ -3138,6 +3138,211 @@
       "updatedAt": "2026-11-23T18:57:37.401Z",
       "lastFailure": null,
       "reviewTree": "50fa9ed8fe2e727b956a20d6e012d8d6a3baea13"
+    },
+    "DEV-020": {
+      "id": "DEV-020",
+      "title": "Lab 5: відкладений статус-апдейт на Temporal",
+      "status": "READY_FOR_PR",
+      "tier": "balanced",
+      "model": "sonnet",
+      "scores": {
+        "modules": 2,
+        "architecture": 2,
+        "criticality": 1,
+        "security": 1,
+        "integrations": 2,
+        "migrations": 0,
+        "state": 2,
+        "uncertainty": 1,
+        "ui": 1
+      },
+      "securityRequired": true,
+      "agent": "qa",
+      "attempts": {
+        "sonnet": 1
+      },
+      "issues": [
+        "tests failed: e2e(failed)"
+      ],
+      "blockers": [],
+      "nextAction": "коміт, push фіча-гілки, PR у stage → pr DEV-020 <url>",
+      "pr": null,
+      "history": [
+        {
+          "at": "2026-12-12T15:57:38.136Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-12T15:57:38.564Z",
+          "event": "transition",
+          "from": "BACKLOG",
+          "to": "DISCOVERY"
+        },
+        {
+          "at": "2026-12-12T15:57:38.882Z",
+          "event": "transition",
+          "from": "DISCOVERY",
+          "to": "PLANNING"
+        },
+        {
+          "at": "2026-12-12T16:12:38.837Z",
+          "event": "classified",
+          "note": "сума 11 → strong"
+        },
+        {
+          "at": "2026-12-12T16:12:39.457Z",
+          "event": "tierOverride",
+          "note": "tier → balanced (бали лишаються: strong): Рішення користувача: «Tier: balanced (моє рішення, override)»"
+        },
+        {
+          "at": "2026-12-12T16:12:40.069Z",
+          "event": "transition",
+          "from": "PLANNING",
+          "to": "AWAITING_APPROVAL"
+        },
+        {
+          "at": "2026-12-12T16:15:00.508Z",
+          "event": "transition",
+          "from": "AWAITING_APPROVAL",
+          "to": "IMPLEMENTING"
+        },
+        {
+          "at": "2026-12-12T16:32:17.180Z",
+          "event": "tests",
+          "ok": false,
+          "evidence": ".factory/evidence/DEV-020/1fa7ebd39278a73e6a64a5dad326b4beb0279895/tests.json"
+        },
+        {
+          "at": "2026-12-12T16:35:20.556Z",
+          "event": "tests",
+          "ok": true,
+          "evidence": ".factory/evidence/DEV-020/282e2ad9959d0c05762d32fbd3bbd44a89312d8b/tests.json"
+        },
+        {
+          "at": "2026-12-12T16:35:25.699Z",
+          "event": "transition",
+          "from": "IMPLEMENTING",
+          "to": "REVIEWING",
+          "agent": "reviewer",
+          "reviewTree": "282e2ad995"
+        },
+        {
+          "at": "2026-12-12T16:37:17.937Z",
+          "event": "review",
+          "model": "sonnet",
+          "findings": 6,
+          "blocking": 0,
+          "evidence": ".factory/evidence/DEV-020/282e2ad9959d0c05762d32fbd3bbd44a89312d8b/review.json"
+        },
+        {
+          "at": "2026-12-12T16:37:18.288Z",
+          "event": "security",
+          "model": "opus",
+          "findings": 4,
+          "blocking": 0,
+          "evidence": ".factory/evidence/DEV-020/282e2ad9959d0c05762d32fbd3bbd44a89312d8b/security.json"
+        },
+        {
+          "at": "2026-12-12T16:37:18.537Z",
+          "event": "transition",
+          "from": "REVIEWING",
+          "to": "IMPLEMENTING"
+        },
+        {
+          "at": "2026-12-12T16:40:47.403Z",
+          "event": "tests",
+          "ok": true,
+          "evidence": ".factory/evidence/DEV-020/e11cbd99d6852661ff7c54a2bb6b4cb241d3b4ff/tests.json"
+        },
+        {
+          "at": "2026-12-12T16:40:47.723Z",
+          "event": "transition",
+          "from": "IMPLEMENTING",
+          "to": "REVIEWING",
+          "agent": "reviewer",
+          "reviewTree": "e11cbd99d6"
+        },
+        {
+          "at": "2026-12-12T16:41:36.949Z",
+          "event": "review",
+          "model": "sonnet",
+          "findings": 0,
+          "blocking": 0,
+          "evidence": ".factory/evidence/DEV-020/e11cbd99d6852661ff7c54a2bb6b4cb241d3b4ff/review.json"
+        },
+        {
+          "at": "2026-12-12T16:41:37.262Z",
+          "event": "security",
+          "model": "opus",
+          "findings": 3,
+          "blocking": 0,
+          "evidence": ".factory/evidence/DEV-020/e11cbd99d6852661ff7c54a2bb6b4cb241d3b4ff/security.json"
+        },
+        {
+          "at": "2026-12-12T16:41:37.702Z",
+          "event": "transition",
+          "from": "REVIEWING",
+          "to": "QA",
+          "agent": "qa"
+        },
+        {
+          "at": "2026-12-12T16:54:56.783Z",
+          "event": "qa",
+          "model": "sonnet",
+          "findings": 2,
+          "blocking": 0,
+          "evidence": ".factory/evidence/DEV-020/e11cbd99d6852661ff7c54a2bb6b4cb241d3b4ff/qa.json"
+        },
+        {
+          "at": "2026-12-12T16:54:57.250Z",
+          "event": "transition",
+          "from": "QA",
+          "to": "AWAITING_FINAL_APPROVAL"
+        },
+        {
+          "at": "2026-12-12T17:01:54.117Z",
+          "event": "transition",
+          "from": "AWAITING_FINAL_APPROVAL",
+          "to": "READY_FOR_PR"
+        }
+      ],
+      "createdAt": "2026-12-12T15:57:38.136Z",
+      "updatedAt": "2026-12-12T17:01:54.118Z",
+      "lastFailure": null,
+      "tierOverride": {
+        "tier": "balanced",
+        "reason": "Рішення користувача: «Tier: balanced (моє рішення, override)»",
+        "at": "2026-12-12T16:12:39.455Z"
+      },
+      "usage": {
+        "security": 64046,
+        "reviewer": 123418,
+        "qa": 131990
+      },
+      "reviewTree": "e11cbd99d6852661ff7c54a2bb6b4cb241d3b4ff"
+    },
+    "DEV-021": {
+      "id": "DEV-021",
+      "title": "Виправити вразливості залежностей (npm audit)",
+      "status": "BACKLOG",
+      "tier": null,
+      "model": null,
+      "scores": null,
+      "securityRequired": false,
+      "agent": null,
+      "attempts": {},
+      "issues": [],
+      "blockers": [],
+      "nextAction": "start",
+      "pr": null,
+      "history": [
+        {
+          "at": "2026-12-12T16:12:15.878Z",
+          "event": "created"
+        }
+      ],
+      "createdAt": "2026-12-12T16:12:15.877Z",
+      "updatedAt": "2026-12-12T16:12:15.878Z"
     }
   }
 }

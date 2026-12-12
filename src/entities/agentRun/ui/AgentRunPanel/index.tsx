@@ -12,7 +12,7 @@ import type { AgentRunPanelProps } from "./types";
 
 /** Спільна обв'язка запуску агента: прогрес, кроки, «Зупинити», fallback і підсумковий рядок. */
 export const AgentRunPanel = ({
-  title, icon, tagLabel, run, onStop, demo = false, collapsible, summary, fallbackTitle, fallbackMessage, idle, children,
+  title, icon, tagLabel, run, onStop, demo = false, collapsible, summary, fallbackTitle, fallbackMessage, idle, children, footer,
 }: AgentRunPanelProps) => {
   const running = run.status === "running";
   const finished = run.status !== "idle" && !running;
@@ -48,6 +48,7 @@ export const AgentRunPanel = ({
           <p className={runSummaryStyles} data-testid="agent-run-summary">{formatRunSummary(run)}</p>
         </>
       ) : null}
+      {footer}
     </AgentPanel>
   );
 };

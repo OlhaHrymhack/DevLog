@@ -1,0 +1,23 @@
+{
+  "taskId": "DEV-020",
+  "kind": "qa",
+  "tree": "e11cbd99d6852661ff7c54a2bb6b4cb241d3b4ff",
+  "at": "2026-12-12T16:54:56.618Z",
+  "agent": "qa",
+  "model": "sonnet",
+  "summary": "AC-6 і AC-8 підтверджені в браузері (1280 і 375, demo). npm test: 437 passed, 3 skipped. playwright (порт 3190): 113 passed, 7 skipped. Власні Playwright-скрипти, не gstack. Не перевірено в браузері: стан running, failed і fallback відкладеного апдейту, скасування при зупиненому worker-і. Скріншоти: test-results/DEV-020/.",
+  "findings": [
+    {
+      "severity": "low",
+      "title": "PATCH з відповіддю 503 застосовується пізніше, коли worker повертається",
+      "file": "src/server/temporal/client.ts",
+      "detail": "Update лишається в черзі Temporal; відлік іде від моменту обробки. Для DELETE механізм той самий, окремо не перевірявся."
+    },
+    {
+      "severity": "low",
+      "title": "Відкладена чернетка без часу створення і не прибирається",
+      "file": "src/features/scheduleStatusUpdate/ui/ScheduleStatusUpdate/index.tsx",
+      "detail": "Поруч зі свіжою чернеткою є дві кнопки «Скопіювати»; стару легко прийняти за свіжу. AC-8 виконаний."
+    }
+  ]
+}

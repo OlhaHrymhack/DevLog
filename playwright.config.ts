@@ -3,7 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3100;
+// Інший порт, коли 3100 зайнятий стороннім процесом.
+const PORT = Number(process.env.DEVLOG_PLAYWRIGHT_PORT || 3100);
 const BASE_URL = `http://localhost:${PORT}`;
 const databaseDir = process.env.DEVLOG_PLAYWRIGHT_DB_DIR ??= mkdtempSync(join(tmpdir(), "devlog-playwright-"));
 
@@ -32,6 +33,7 @@ export default defineConfig({
       AI_MODE: "demo",
       DATABASE_URL: `file:${join(databaseDir, "test.db")}`,
       DEVLOG_PLAYWRIGHT: "1",
+      TEMPORAL_ADDRESS: "",
     },
     reuseExistingServer: false,
     timeout: 120_000,

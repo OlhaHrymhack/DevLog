@@ -109,3 +109,13 @@ test.describe("reduced motion", () => {
     await expect(copyButton(page)).toBeEnabled();
   });
 });
+
+test("DEV-020 AC-6: без TEMPORAL_ADDRESS відкладеного апдейту немає, а API віддає 503", async ({ page, request }) => {
+  await open(page, "t9");
+  await expect(generate(page)).toBeVisible();
+  await expect(panel(page).getByRole("group", { name: "Відкладений апдейт" })).toHaveCount(0);
+
+  const response = await request.get("/api/tasks/t9/status-update/schedule");
+  expect(response.status()).toBe(503);
+  expect(await response.json()).toMatchObject({ error: { code: "TEMPORAL_DISABLED" } });
+});
