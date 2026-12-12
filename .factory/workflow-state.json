@@ -3142,7 +3142,7 @@
     "DEV-020": {
       "id": "DEV-020",
       "title": "Lab 5: відкладений статус-апдейт на Temporal",
-      "status": "READY_FOR_PR",
+      "status": "COMPLETED",
       "tier": "balanced",
       "model": "sonnet",
       "scores": {
@@ -3165,8 +3165,8 @@
         "tests failed: e2e(failed)"
       ],
       "blockers": [],
-      "nextAction": "коміт, push фіча-гілки, PR у stage → pr DEV-020 <url>",
-      "pr": null,
+      "nextAction": "docs + metrics DEV-020",
+      "pr": "https://github.com/OlhaHrymhack/DevLog/pull/42",
       "history": [
         {
           "at": "2026-12-12T15:57:38.136Z",
@@ -3304,10 +3304,21 @@
           "event": "transition",
           "from": "AWAITING_FINAL_APPROVAL",
           "to": "READY_FOR_PR"
+        },
+        {
+          "at": "2026-12-12T17:04:18.846Z",
+          "event": "pr",
+          "note": "https://github.com/OlhaHrymhack/DevLog/pull/42"
+        },
+        {
+          "at": "2026-12-12T17:04:19.181Z",
+          "event": "transition",
+          "from": "READY_FOR_PR",
+          "to": "COMPLETED"
         }
       ],
       "createdAt": "2026-12-12T15:57:38.136Z",
-      "updatedAt": "2026-12-12T17:01:54.118Z",
+      "updatedAt": "2026-12-12T17:04:19.182Z",
       "lastFailure": null,
       "tierOverride": {
         "tier": "balanced",
@@ -3317,7 +3328,8 @@
       "usage": {
         "security": 64046,
         "reviewer": 123418,
-        "qa": 131990
+        "qa": 131990,
+        "docs": 63820
       },
       "reviewTree": "e11cbd99d6852661ff7c54a2bb6b4cb241d3b4ff"
     },
