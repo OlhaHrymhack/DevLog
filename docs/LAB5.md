@@ -74,6 +74,12 @@ TEMPORAL_ADDRESS=localhost:7233 AI_MODE=demo npm run dev      # термінал
 | DELETE | скасувати | 404, 409, 503 |
 | GET | `none`, `scheduled`, `running`, `completed`, `cancelled`, `failed` і чернетка | 503 |
 
+### У застосунку
+
+Апдейт запланований на 5 хвилин, його можна перенести чи скасувати:
+
+![Панель «Статус-апдейт» із запланованим апдейтом](lab5/devlog-scheduled.png)
+
 ### Temporal UI
 
 Workflow чекає на durable-таймері:
