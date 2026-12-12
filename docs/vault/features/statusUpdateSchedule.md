@@ -1,7 +1,7 @@
 ---
 tags: [feature]
 task: DEV-020
-pr: (ще не створено; PR піде у `stage`)
+pr: https://github.com/OlhaHrymhack/DevLog/pull/42
 ---
 # Відкладений статус-апдейт на Temporal (агент C)
 
