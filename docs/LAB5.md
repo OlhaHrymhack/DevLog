@@ -11,11 +11,30 @@
 
 Скриншоти:
 
-| Інтерфейс | Скриншот |
-|---|---|
-| Temporal UI | _додати_ |
-| AX Studio | _додати_ |
-| Cinny | _додати_ |
+### Що вийшло
+
+Демо піднято локально (Docker Desktop, macOS) 12–13.12.2026: `make run` і `make seed`, усі поди працюють. **Розслідування запустилося, але до результату не дійшло:** ключ Gemini відхилено (`API key not valid`).
+
+Список workflow (26): безперервні цикли працюють, окремі проходи reflection і reasoning завершилися `Failed` або `Timed out`:
+
+![Temporal UI демо abox: список workflow](lab5/abox-temporal-list.png)
+
+`RCAWorkflow` після `POST /api/durable/rca`: activity `Spawn` повторюється (спроба 9 з необмежених), бо всі 4 spots зайняті. Workflow при цьому не падає й чекає далі:
+
+![Temporal UI: RCAWorkflow з повторюваною activity Spawn](lab5/abox-temporal-rca.png)
+
+AX Studio: п'ять AX Task, по одній на роботу:
+
+![AX Studio: AX Task, створені alwayson](lab5/abox-ax-studio.png)
+
+Cinny не перевіряв: завдання його не вимагає.
+
+### Що довелося обходити
+
+- **Пам'ять.** README демо просить близько 16 ГБ, у Docker було 11,7 ГБ. Поди піднялися.
+- **`make run` падає поза Codespaces:** `scripts/seed.sh` пише в `/workspaces`. Обхід: `ALWAYSON_IDENTITY="$HOME/.alwayson-identity" make run`.
+- **`alwayson` не стартує** (`configmap "alwayson-anthropic" not found`), якщо немає ідентичності Anthropic. Обхід: створити цей ConfigMap із порожніми `ANTHROPIC_RULE`, `ANTHROPIC_ORG`, `ANTHROPIC_ACCOUNT`, `ANTHROPIC_WORKSPACE`. У логах лишаються помилки обміну токена Anthropic.
+- **Ключ Gemini.** Моделі відповідають `400 API key not valid`, тому агенти не завершують роботу. Зайняті spots — імовірний наслідок цього; окремо причину не перевіряв.
 
 ## b) Моя задача: відкладений статус-апдейт (MAX)
 
