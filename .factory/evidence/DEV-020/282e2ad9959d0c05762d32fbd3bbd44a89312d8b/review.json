@@ -1,0 +1,53 @@
+{
+  "taskId": "DEV-020",
+  "kind": "review",
+  "tree": "282e2ad9959d0c05762d32fbd3bbd44a89312d8b",
+  "at": "2026-12-12T16:37:17.780Z",
+  "agent": "reviewer",
+  "model": "sonnet",
+  "summary": "Critical/High немає. 3 medium, 3 low. Відхилення (preload serverOnly, DEVLOG_PLAYWRIGHT_PORT) прийнятні.",
+  "findings": [
+    {
+      "severity": "medium",
+      "title": "Сирі внутрішні помилки activity потрапляють в історію Temporal і у відповідь GET",
+      "file": "src/server/temporal/activities.ts",
+      "line": 81,
+      "detail": "Необгорнуті Error (БД, env, parse) доходять до data.error. Узагальнити в activity, додати тест."
+    },
+    {
+      "severity": "medium",
+      "title": "Відкладений апдейт недоступний після звичайного запуску агента",
+      "file": "src/widgets/statusUpdatePanel/ui/StatusUpdatePanel/index.tsx",
+      "line": 41,
+      "detail": "Секція лише в idle; порушує AC-8. Винести з idle, додати тест."
+    },
+    {
+      "severity": "medium",
+      "title": "Тест AC-2 не ловить зламаний перенос на раніший час",
+      "file": "src/server/temporal/workflows.test.ts",
+      "line": 84,
+      "detail": "Додати кейс reschedule з 60 хв на 1 хв."
+    },
+    {
+      "severity": "low",
+      "title": "Помилка першого GET лишає секцію без дій",
+      "file": "src/features/scheduleStatusUpdate/model/useScheduledStatusUpdate.ts",
+      "line": 21,
+      "detail": "Додати повтор."
+    },
+    {
+      "severity": "low",
+      "title": "Неуспішний finishRun дає completed без чернетки",
+      "file": "src/server/temporal/activities.ts",
+      "line": 117,
+      "detail": "Перечитати запуск і кинути transient."
+    },
+    {
+      "severity": "low",
+      "title": "Запуск worker-а розходиться зі спекою",
+      "file": "package.json",
+      "line": 16,
+      "detail": "Зафіксувати preload замість --conditions=react-server у документації/decisions."
+    }
+  ]
+}

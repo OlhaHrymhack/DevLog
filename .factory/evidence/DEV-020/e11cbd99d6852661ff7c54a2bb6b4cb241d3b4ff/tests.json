@@ -1,0 +1,42 @@
+{
+  "taskId": "DEV-020",
+  "kind": "tests",
+  "tree": "e11cbd99d6852661ff7c54a2bb6b4cb241d3b4ff",
+  "at": "2026-12-12T16:40:47.162Z",
+  "ok": true,
+  "failed": [],
+  "results": [
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 3348,
+      "output": "\n> devlog@0.1.0 typecheck\n> tsc --noEmit\n\n"
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 5952,
+      "output": "\n> devlog@0.1.0 lint\n> eslint .\n\n"
+    },
+    {
+      "name": "test",
+      "command": "npm test",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 12862,
+      "output": "    type: 'INTERNAL',\n    nonRetryable: false,\n    details: undefined,\n    nextRetryDelay: undefined,\n    category: undefined\n  },\n  durationMs: 0\n}\n2026-12-12T16:38:38.816Z [WARN] Activity failed {\n  sdkComponent: 'worker',\n  isLocal: false,\n  attempt: 1,\n  namespace: 'test',\n  taskToken: 'dGVzdA==',\n  activityId: 'test',\n  activityType: 'unknown',\n  taskQueue: 'test',\n  workflowId: 'test',\n  workflowRunId: '00000000-0000-0000-0000-000000000000',\n  workflowType: 'test',\n  error: ApplicationFailure: Не вдалося зберегти чернетку\n      at ApplicationFailure.create (/Users/olhahrymchak/Desktop/DevLog-temporal/node_modules/@temporalio/common/lib/failure.js:184:16)\n      at transient (/Users/olhahrymchak/Desktop/DevLog-temporal/src/server/temporal/activities.ts:67:22)\n      at /Users/olhahrymchak/Desktop/DevLog-temporal/src/server/temporal/activities.ts:129:72\n      at /Users/olhahrymchak/Desktop/DevLog-temporal/src/server/temporal/activities.ts:82:14\n      at async Activity.execute (/Users/olhahrymchak/Desktop/DevLog-temporal/node_modules/@temporalio/worker/lib/activity.js:108:20)\n      at /Users/olhahrymchak/Desktop/DevLog-temporal/src/server/temporal/activities.test.ts:101:5\n      at async file:///Users/olhahrymchak/Desktop/DevLog-temporal/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20 {\n    cause: undefined,\n    failure: undefined,\n    type: 'DRAFT_NOT_SAVED',\n    nonRetryable: false,\n    details: undefined,\n    nextRetryDelay: undefined,\n    category: undefined\n  },\n  durationMs: 909\n}\ntime=2026-12-12T18:38:41.934 level=WARN msg=\"Cluster Id in Cluster Metadata config is not a valid uuid. Generating a new Cluster Id\" component=metadata-initializer\n"
+    },
+    {
+      "name": "e2e",
+      "command": "npm run test:e2e",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 124508,
+      "output": "\n> devlog@0.1.0 test:e2e\n> playwright test\n\n\nRunning 120 tests using 5 workers\n·······················°······°··············°·········°········°°·············°\n········································\n  7 skipped\n  113 passed (2.1m)\n::notice title=🎭 Playwright Run Summary::  7 skipped%0A  113 passed (2.1m)\n[WebServer] .env not found. Continuing without it.\n[WebServer] .env.local not found. Continuing without it.\n"
+    }
+  ]
+}

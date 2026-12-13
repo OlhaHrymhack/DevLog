@@ -19,4 +19,6 @@ export type AgentRunPanelProps = {
   idle?: ReactNode;
   /** Вміст після завершення: результат, дії «Застосувати» / «Відхилити». */
   children?: ReactNode;
+  /** Вміст, видимий у будь-якому стані запуску. */
+  footer?: ReactNode;
 };

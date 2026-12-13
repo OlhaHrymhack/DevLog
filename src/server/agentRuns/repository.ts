@@ -50,5 +50,10 @@ export const createAgentRunRepository = (db: DbExecutor) => {
   const listRunSteps = async (runId: string): Promise<AgentStepRecord[]> =>
     (await db.select().from(agentSteps).where(eq(agentSteps.runId, runId)).orderBy(asc(agentSteps.index)).all()).map(toAgentStep);
 
-  return { createRun, appendStep, finishRun, listRunSteps };
+  const getRun = async (id: string): Promise<AgentRun | null> => {
+    const row = await db.select().from(agentRuns).where(eq(agentRuns.id, id)).get();
+    return row ? toAgentRun(row) : null;
+  };
+
+  return { createRun, appendStep, finishRun, getRun, listRunSteps };
 };
