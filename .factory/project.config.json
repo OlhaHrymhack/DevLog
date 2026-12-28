@@ -12,7 +12,10 @@
   },
   "humanOnly": {
     "files": ["AGENT_LOG.md"],
-    "sections": [{ "file": "README.md", "heading": "Рішення і компроміси" }]
+    "sections": [
+      { "file": "README.md", "heading": "Рішення і компроміси" },
+      { "file": "README.uk.md", "heading": "Рішення і компроміси" }
+    ]
   },
   "appendOnly": ["docs/vault/decisions.md"],
   "pinnedStrongAgents": ["security"],
